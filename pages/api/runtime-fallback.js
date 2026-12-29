@@ -1,3 +1,6 @@
+// Reports are a few identifiers; keep anonymous callers from filling the log.
+export const config = { api: { bodyParser: { sizeLimit: '4kb' } } }
+
 export default async function handler(req, res) {
     if(req.method !== 'POST') {
         return res.status(405).json({ message: 'Method not allowed' })
