@@ -1,7 +1,7 @@
 {
   "name": "archive-navigator",
   "homepage": "https://arcnav.psi.edu/",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "private": true,
   "dependencies": {
     "@emotion/cache": "^11.13.1",
