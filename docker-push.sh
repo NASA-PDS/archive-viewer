@@ -72,6 +72,7 @@ export SUPPLEMENTAL_SOLR="$SUPPLEMENTAL_SOLR_VALUE"
 
 BUILD_CMD=(
   docker buildx build
+  --pull
   --platform linux/amd64
   --provenance=false
   --secret id=SUPPLEMENTAL_SOLR,env=SUPPLEMENTAL_SOLR

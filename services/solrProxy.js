@@ -1,10 +1,10 @@
 import httpProxy from 'http-proxy'
 
-// Routes are selected explicitly by the API handler; no glob matcher is needed.
-export function createSolrProxy(target, rewritePath) {
+// The API handler supplies the full upstream path; the client's own path is never forwarded.
+export function createSolrProxy(target) {
     const proxy = httpProxy.createProxyServer({ target, changeOrigin: true })
 
-    return (req, res) => new Promise(resolve => {
+    return (req, res, path) => new Promise(resolve => {
         const complete = () => {
             res.off('finish', complete)
             res.off('close', complete)
@@ -12,7 +12,7 @@ export function createSolrProxy(target, rewritePath) {
         }
         res.once('finish', complete)
         res.once('close', complete)
-        req.url = rewritePath(req.url)
+        req.url = path
         const authorization = 'Basic ' + Buffer.from(`${process.env.SOLR_USER}:${process.env.SOLR_PASS}`).toString('base64')
         proxy.web(req, res, { headers: { authorization } }, () => {
             if (res.destroyed || res.writableEnded) return complete()

@@ -29,6 +29,9 @@ RUN --mount=type=secret,id=SUPPLEMENTAL_SOLR,required=true \
 FROM node:24-alpine
 WORKDIR /usr/src
 
+# Alpine publishes package fixes before the Node image is rebuilt with them.
+RUN apk upgrade --no-cache
+
 # Next standalone output bundles a traced, minimal node_modules; we don't need
 # npm/yarn at runtime, so strip them to slim the image and reduce CVE surface.
 COPY --chown=65534:65534 --from=builder /usr/src/.next/standalone ./

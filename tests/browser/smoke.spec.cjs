@@ -26,7 +26,7 @@ const test = base.extend({
             const externalAssets = new Set([
                 'https://www.google.com/recaptcha/api.js',
                 'https://fonts.googleapis.com/css',
-                'https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js',
+                'https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js',
                 'https://pds.nasa.gov/pds-app-bar/pds-app-bar.js',
                 'https://pds.nasa.gov/pds-app-bar/pds-app-bar.css',
                 'https://sbn.psi.edu/sbn-bar/sbn-bar.js',
